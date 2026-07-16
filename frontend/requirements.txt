@@ -1,0 +1,17 @@
+# Streamlit
+streamlit==1.36.0
+
+# Data & Visualization
+pandas==2.2.2
+numpy==1.26.4
+plotly==5.22.0
+
+# Geospatial
+folium==0.16.0
+streamlit-folium==0.21.0
+
+# HTTP Client
+requests==2.32.3
+
+# Utilities
+python-dotenv==1.0.1

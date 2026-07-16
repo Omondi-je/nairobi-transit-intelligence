@@ -1,0 +1,444 @@
+/* ============================================
+   NAIROBI TRANSIT INTELLIGENCE ENGINE
+   Bloomberg Terminal × Cyberpunk Operations Center
+   Font Evolution: Space Grotesk (interface) + IBM Plex Sans Condensed (micro-labels)
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap');
+
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-tertiary: #1a1a24;
+  --bg-card: #12121a;
+  --bg-hover: #1e1e2e;
+  
+  --terminal-green: #00ff41;
+  --terminal-green-dim: #00cc33;
+  --terminal-green-glow: rgba(0, 255, 65, 0.15);
+  
+  --alert-amber: #ffb000;
+  --alert-amber-dim: #cc8c00;
+  --alert-amber-glow: rgba(255, 176, 0, 0.15);
+  
+  --danger-red: #ff003c;
+  --danger-red-dim: #cc0030;
+  --danger-red-glow: rgba(255, 0, 60, 0.15);
+  
+  --data-blue: #00d4aa;
+  --data-blue-dim: #00a884;
+  --data-blue-glow: rgba(0, 212, 170, 0.15);
+  
+  --text-primary: #e8e8f0;
+  --text-secondary: #a0a0b8;
+  --text-muted: #606070;
+  
+  --border-subtle: #1e1e2e;
+  --border-glow: rgba(0, 255, 65, 0.3);
+  --border-amber: rgba(255, 176, 0, 0.4);
+  
+  --font-interface: 'Space Grotesk', sans-serif;
+  --font-data: 'JetBrains Mono', monospace;
+  --font-micro: 'IBM Plex Sans Condensed', sans-serif;
+  
+  --grid-line: rgba(0, 255, 65, 0.03);
+}
+
+/* ============================================
+   GLOBAL OVERRIDES
+   ============================================ */
+.stApp {
+  background-color: var(--bg-primary) !important;
+  font-family: var(--font-interface) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Hide default Streamlit header */
+header[data-testid="stHeader"] {
+  display: none !important;
+}
+
+/* Main content area */
+.main .block-container {
+  padding-top: 2rem !important;
+  padding-bottom: 2rem !important;
+  max-width: 1400px !important;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-interface) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-primary) !important;
+}
+
+h1 {
+  font-size: 2.2rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  border-bottom: 1px solid var(--terminal-green) !important;
+  padding-bottom: 0.5rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+h2 {
+  font-size: 1.5rem !important;
+  color: var(--terminal-green) !important;
+  margin-top: 2rem !important;
+}
+
+h3 {
+  font-size: 1.1rem !important;
+  color: var(--data-blue) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* Data/code text */
+code, pre, .stMarkdown code {
+  font-family: var(--font-data) !important;
+  background-color: var(--bg-secondary) !important;
+  color: var(--terminal-green) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 3px !important;
+}
+
+/* Micro labels (uncertainty, confidence) */
+.micro-label {
+  font-family: var(--font-micro) !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+}
+
+/* ============================================
+   GRID OVERLAY
+   ============================================ */
+.stApp::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* ============================================
+   CARDS & CONTAINERS
+   ============================================ */
+.stButton > button,
+div[data-testid="stMetric"],
+div[data-testid="stExpander"] {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 4px !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Glowing border on hover */
+.stButton > button:hover,
+div[data-testid="stMetric"]:hover {
+  border-color: var(--terminal-green) !important;
+  box-shadow: 0 0 12px var(--terminal-green-glow) !important;
+}
+
+/* Metric styling */
+div[data-testid="stMetric"] {
+  padding: 1rem !important;
+}
+
+div[data-testid="stMetric"] label {
+  font-family: var(--font-micro) !important;
+  font-size: 0.7rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  color: var(--text-muted) !important;
+}
+
+div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
+  font-family: var(--font-data) !important;
+  font-size: 1.8rem !important;
+  font-weight: 700 !important;
+  color: var(--terminal-green) !important;
+}
+
+/* ============================================
+   INPUT FIELDS
+   ============================================ */
+.stTextInput > div > div > input,
+.stSelectbox > div > div > select,
+.stNumberInput > div > div > input {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 3px !important;
+  font-family: var(--font-data) !important;
+  font-size: 0.9rem !important;
+}
+
+.stTextInput > div > div > input:focus,
+.stSelectbox > div > div > select:focus {
+  border-color: var(--terminal-green) !important;
+  box-shadow: 0 0 8px var(--terminal-green-glow) !important;
+  outline: none !important;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.stButton > button {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--terminal-green) !important;
+  font-family: var(--font-interface) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  padding: 0.75rem 2rem !important;
+  border: 1px solid var(--terminal-green) !important;
+  border-radius: 3px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.stButton > button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--terminal-green-glow),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.stButton > button:hover::before {
+  left: 100%;
+}
+
+.stButton > button:hover {
+  background-color: var(--terminal-green) !important;
+  color: var(--bg-primary) !important;
+}
+
+/* ============================================
+   ALERTS & BADGES
+   ============================================ */
+.alert-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-micro) !important;
+  font-size: 0.7rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.15em !important;
+  color: var(--terminal-green) !important;
+}
+
+.alert-live::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background-color: var(--terminal-green);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 8px var(--terminal-green);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Data freshness decay indicator */
+.decay-bar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--terminal-green) 0%, var(--alert-amber) 50%, var(--danger-red) 100%);
+  border-radius: 2px;
+  position: relative;
+}
+
+.decay-indicator {
+  position: absolute;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  background-color: var(--alert-amber);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--alert-amber);
+}
+
+/* ============================================
+   UNCERTAINTY RIBBONS
+   ============================================ */
+.uncertainty-ribbon {
+  background: linear-gradient(
+    90deg,
+    var(--data-blue-glow),
+    transparent,
+    var(--data-blue-glow)
+  );
+  border-left: 2px solid var(--data-blue);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-micro) !important;
+  font-size: 0.8rem !important;
+  color: var(--data-blue) !important;
+  margin: 0.5rem 0;
+  border-radius: 0 3px 3px 0;
+}
+
+/* ============================================
+   EDGE CASE FRACTURE EFFECT
+   ============================================ */
+.fracture-panel {
+  position: relative;
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--danger-red) !important;
+  padding: 1.5rem !important;
+  border-radius: 4px !important;
+}
+
+.fracture-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    var(--danger-red-glow) 10px,
+    var(--danger-red-glow) 11px
+  );
+  pointer-events: none;
+  opacity: 0.1;
+}
+
+.fracture-text {
+  font-family: var(--font-data) !important;
+  color: var(--danger-red) !important;
+  text-shadow: 0 0 8px var(--danger-red-glow);
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--terminal-green-dim);
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+section[data-testid="stSidebar"] {
+  background-color: var(--bg-secondary) !important;
+  border-right: 1px solid var(--border-subtle) !important;
+}
+
+section[data-testid="stSidebar"] .stMarkdown {
+  color: var(--text-secondary) !important;
+}
+
+/* ============================================
+   DATA TABLES
+   ============================================ */
+.stDataFrame {
+  font-family: var(--font-data) !important;
+  font-size: 0.85rem !important;
+}
+
+.stDataFrame th {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--terminal-green) !important;
+  font-family: var(--font-micro) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  font-size: 0.75rem !important;
+}
+
+.stDataFrame td {
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.stDataFrame tr:hover td {
+  background-color: var(--bg-hover) !important;
+  color: var(--terminal-green) !important;
+}
+
+/* ============================================
+   TABS
+   ============================================ */
+.stTabs [data-baseweb="tab-list"] {
+  gap: 0 !important;
+  background-color: var(--bg-secondary) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+  font-family: var(--font-interface) !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  font-size: 0.8rem !important;
+  color: var(--text-muted) !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  padding: 0.75rem 1.5rem !important;
+}
+
+.stTabs [aria-selected="true"] {
+  color: var(--terminal-green) !important;
+  border-bottom-color: var(--terminal-green) !important;
+  background-color: var(--terminal-green-glow) !important;
+}
+
+/* ============================================
+   EXPANDER
+   ============================================ */
+.streamlit-expanderHeader {
+  font-family: var(--font-interface) !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  font-size: 0.85rem !important;
+  color: var(--text-secondary) !important;
+}
+
+.streamlit-expanderHeader:hover {
+  color: var(--terminal-green) !important;
+}
